@@ -35,4 +35,13 @@ export default [
       ],
     },
   },
+  {
+    // react-three-fiber renders three.js primitives (mesh, boxGeometry, ...)
+    // via JSX, so their props (args, position, intensity, ...) aren't real
+    // DOM/React attributes and trip this rule.
+    files: ['**/RobotModel.jsx'],
+    rules: {
+      'react/no-unknown-property': 'off',
+    },
+  },
 ]

@@ -1,15 +1,33 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* {
-    font-family: "Poppins", sans-serif;
-}
-
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  background-color: #050414;
+  font-family: "Inter", sans-serif;
+}
+
+::selection {
+  background: rgba(130, 69, 236, 0.4);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #050414;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8245ec, #35c3ff);
+  border-radius: 999px;
+  border: 2px solid #050414;
 }
 
 @layer utilities {
@@ -22,5 +40,47 @@ html {
     .clip-path-custom-3 {
         clip-path: polygon(0 0, 100% 0, 100% 98%, 75% 96%, 0 100%);
       }
+
+    .text-gradient-aurora {
+      background-image: linear-gradient(90deg, #cbb3ff, #8245ec, #35c3ff, #ff7ad9, #cbb3ff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradient-x 8s linear infinite;
+    }
+
+    /* Animated gradient-ring that appears on hover, without disturbing existing borders */
+    .aurora-card {
+      position: relative;
+      isolation: isolate;
+    }
+    .aurora-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(125deg, rgba(130, 69, 236, 0.9), rgba(53, 195, 255, 0.6), rgba(255, 122, 217, 0.8));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .aurora-card:hover::before {
+      opacity: 1;
+    }
   }
+
+@layer components {
+  .btn-primary {
+    @apply font-mono relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-[#8245ec] via-[#a855f7] to-[#5c56ff] bg-[length:200%_auto] bg-left px-7 py-3 text-sm font-semibold uppercase tracking-[0.28em] text-white shadow-[0_22px_45px_-28px_rgba(130,69,236,0.9)] transition-all duration-500 hover:bg-right hover:shadow-[0_25px_60px_-20px_rgba(130,69,236,1)];
+  }
+  .btn-secondary {
+    @apply font-mono inline-flex items-center justify-center gap-3 rounded-full border border-white/15 bg-white/5 px-7 py-3 text-sm font-semibold uppercase tracking-[0.28em] text-gray-200 backdrop-blur-md transition-all duration-300 hover:border-[#8245ec]/60 hover:bg-[#8245ec]/10 hover:text-white;
+  }
+}
   

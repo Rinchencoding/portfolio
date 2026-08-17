@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { SkillsInfo } from "../../constants";
 import Tilt from "react-parallax-tilt";
 import SpotlightCard from "../SpotlightCard";
+import SectionHeading from "../SectionHeading";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -15,30 +16,18 @@ const fadeUp = {
 };
 
 const Skills = () => (
-  <section
-    id="skills"
-    className="relative overflow-hidden py-24 px-[12vw] md:px-[7vw] lg:px-[20vw] font-sans bg-skills-gradient clip-path-custom"
-  >
+  <div className="relative overflow-hidden py-24 px-[12vw] md:px-[7vw] lg:px-[20vw] font-sans bg-skills-gradient clip-path-custom">
     <div className="pointer-events-none absolute inset-0">
       <span className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-[#8245ec]/25 blur-3xl" />
       <span className="absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-[#35c3ff]/20 blur-3xl" />
     </div>
 
     <div className="relative z-10 mx-auto max-w-6xl">
-      <motion.div
-        className="text-center"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.4 }}
-        variants={fadeUp}
-      >
-        <h2 className="text-3xl sm:text-4xl font-semibold uppercase tracking-[0.35em] text-gray-300">
-          Skills
-        </h2>
-        <p className="mt-6 text-lg text-gray-400">
-          The stacks, tools, and languages I rely on to ship accessible, high-quality products.
-        </p>
-      </motion.div>
+      <SectionHeading
+        kicker="Toolkit"
+        title="Skills"
+        description="The stacks, tools, and languages I rely on to ship accessible, high-quality products."
+      />
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {SkillsInfo.map((category, index) => (
@@ -61,10 +50,10 @@ const Skills = () => (
             >
               <SpotlightCard
                 Component={motion.div}
-                className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/5 p-8 shadow-[0_25px_60px_-25px_rgba(15,23,42,0.8)] transition duration-500 hover:border-[#8245ec]/60 hover:shadow-[0_32px_65px_-28px_rgba(130,69,236,0.75)]"
+                className="aurora-card flex h-full flex-col rounded-3xl border border-white/10 bg-white/5 p-8 shadow-[0_25px_60px_-25px_rgba(15,23,42,0.8)] transition duration-500 hover:border-[#8245ec]/60 hover:shadow-[0_32px_65px_-28px_rgba(130,69,236,0.75)]"
               >
                 <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#8245ec] via-transparent to-[#35c3ff] opacity-60 transition duration-500 group-hover:opacity-100" />
-                <h3 className="text-2xl font-semibold text-white md:text-3xl">
+                <h3 className="font-display text-2xl font-semibold text-white md:text-3xl">
                   {category.title}
                 </h3>
                 <p className="mt-2 text-sm text-gray-400 md:text-base">
@@ -97,7 +86,7 @@ const Skills = () => (
         ))}
       </div>
     </div>
-  </section>
+  </div>
 );
 
 export default Skills;

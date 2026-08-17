@@ -1,14 +1,37 @@
 import React, { useMemo, useCallback } from "react";
+import PropTypes from "prop-types";
 import ReactTypingEffect from "react-typing-effect";
-import Tilt from "react-parallax-tilt";
 import { motion } from "framer-motion";
-import profileImage from "../../assets/profile.png";
+import RobotModel from "../RobotModel";
 import drukcraftImage from "../../assets/work_logo/drukcraft.png";
 import yoloImage from "../../assets/work_logo/yolo.png";
 import gyalsungImage from "../../assets/work_logo/nhdcl.png";
 import "./About.css";
 
-const About = () => {
+const heroContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
+};
+
+const heroItem = {
+  hidden: { opacity: 0, y: 26 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: "easeOut" },
+  },
+};
+
+const heroImage = {
+  hidden: { opacity: 0, scale: 0.9 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.8, ease: "easeOut" },
+  },
+};
+
+const About = ({ heroReady = true }) => {
   const stars = useMemo(
     () =>
       Array.from({ length: 18 }).map(() => ({
@@ -90,10 +113,7 @@ const About = () => {
   );
 
   return (
-    <section
-      id="about"
-      className="relative overflow-hidden py-24 px-[6vw] md:px-[6vw] lg:px-[4vw] font-sans"
-    >
+    <div className="relative overflow-hidden py-24 px-[6vw] md:px-[6vw] lg:px-[4vw] font-sans">
       <div className="pointer-events-none absolute inset-0">
         <span className="absolute -left-28 top-16 h-72 w-72 rounded-full bg-[#8245ec]/25 blur-3xl" />
         <span className="absolute right-0 top-1/2 h-80 w-80 -translate-y-1/2 translate-x-1/3 rounded-full bg-[#35c3ff]/15 blur-3xl" />
@@ -121,12 +141,22 @@ const About = () => {
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col gap-16 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
-        <div className="order-2 text-center lg:order-1 lg:text-left">
-
-          <h1 className="mt-6 text-4xl font-semibold text-white sm:text-5xl">
-            Hi, I am Rinchen
-          </h1>
-          <div className="mt-4 text-2xl font-semibold text-[#bba4ff] sm:text-3xl">
+        <motion.div
+          className="order-2 text-center lg:order-1 lg:text-left"
+          initial="hidden"
+          animate={heroReady ? "visible" : "hidden"}
+          variants={heroContainer}
+        >
+          <motion.h1
+            variants={heroItem}
+            className="font-display mt-6 text-4xl font-semibold text-white sm:text-5xl"
+          >
+            Hi, I am <span className="text-gradient-aurora">Rinchen</span>
+          </motion.h1>
+          <motion.div
+            variants={heroItem}
+            className="mt-4 text-2xl font-semibold text-[#bba4ff] sm:text-3xl"
+          >
             <span className="text-white">I am a </span>
             <ReactTypingEffect
               text={[
@@ -143,13 +173,19 @@ const About = () => {
                 <span className="text-[#8245ec]">{cursor}</span>
               )}
             />
-          </div>
+          </motion.div>
 
-          <p className="mt-6 text-base text-gray-300 sm:text-lg">
+          <motion.p
+            variants={heroItem}
+            className="mt-6 text-base text-gray-300 sm:text-lg"
+          >
             I am a computer science student at Gyelpozhing College of Information Technology, crafting responsive interfaces, reliable APIs, and experiences that feel effortless. From prototyping to deployment, I enjoy translating ideas into digital products people want to use.
-          </p>
+          </motion.p>
 
-          <ul className="mt-8 space-y-3 text-left text-sm text-gray-400">
+          <motion.ul
+            variants={heroItem}
+            className="mt-8 space-y-3 text-left text-sm text-gray-400"
+          >
             {focusAreas.map((area, index) => (
               <li key={area} className="flex items-start gap-3">
                 <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full border border-white/10 bg-[#8245ec]/20 text-xs text-[#d8c7ff]">
@@ -158,15 +194,18 @@ const About = () => {
                 <span>{area}</span>
               </li>
             ))}
-          </ul>
+          </motion.ul>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          <motion.div
+            variants={heroItem}
+            className="mt-10 grid gap-4 sm:grid-cols-3"
+          >
             {highlightCards.map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-white/10 bg-white/5 px-5 py-6 text-left transition duration-300 hover:border-[#8245ec]/50 hover:bg-[#8245ec]/10 hover:shadow-[0_20px_50px_-35px_rgba(130,69,236,0.8)]"
+                className="aurora-card rounded-2xl border border-white/10 bg-white/5 px-5 py-6 text-left transition duration-300 hover:border-[#8245ec]/50 hover:bg-[#8245ec]/10 hover:shadow-[0_20px_50px_-35px_rgba(130,69,236,0.8)]"
               >
-                <p className="text-sm uppercase tracking-[0.3em] text-gray-500">
+                <p className="font-mono text-sm uppercase tracking-[0.3em] text-gray-500">
                   {item.title}
                 </p>
                 <p className="mt-3 text-sm text-gray-200">
@@ -174,9 +213,12 @@ const About = () => {
                 </p>
               </div>
             ))}
-          </div>
+          </motion.div>
 
-          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-start">
+          <motion.div
+            variants={heroItem}
+            className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-start"
+          >
             <motion.a
               href="https://drive.google.com/file/d/1YMjVemHDRyecYm1bFSWwaMuvQQzvRukB/view"
               target="_blank"
@@ -184,7 +226,7 @@ const About = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 400, damping: 17 }}
-              className="inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#8245ec] to-[#a855f7] px-7 py-3 text-sm font-semibold uppercase tracking-[0.28em] text-white shadow-[0_22px_45px_-28px_rgba(130,69,236,0.9)] transition hover:brightness-110"
+              className="btn-primary"
             >
               Download CV
               <span aria-hidden>↓</span>
@@ -195,48 +237,40 @@ const About = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 400, damping: 17 }}
-              className="inline-flex items-center justify-center gap-3 rounded-full border border-white/15 bg-white/5 px-7 py-3 text-sm font-semibold uppercase tracking-[0.28em] text-gray-200 transition hover:border-[#8245ec]/60 hover:bg-[#8245ec]/10"
+              className="btn-secondary"
             >
               Let’s Talk
               <span aria-hidden>→</span>
             </motion.button>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
-          <Tilt
-            className="w-64 sm:w-80 md:w-[24rem]"
-            tiltMaxAngleX={8}
-            tiltMaxAngleY={8}
-            perspective={1400}
-            scale={1}
-            transitionSpeed={900}
-            gyroscope
-          >
-            <div className="flex flex-col items-center">
-              <img
-                src={profileImage}
-                alt="Rinchen Dawa"
-                className="h-auto w-full object-contain"
-              />
-              <p className="mt-5 text-sm font-medium uppercase tracking-[0.28em] text-[#d8c7ff]">
-                Fullstack Developer
-              </p>
-            </div>
-          </Tilt>
-        </div>
+        <motion.div
+          className="order-1 flex justify-center lg:order-2 lg:justify-end"
+          initial="hidden"
+          animate={heroReady ? "visible" : "hidden"}
+          variants={heroImage}
+        >
+          <div className="relative flex flex-col items-center">
+            <span className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[#8245ec]/25 blur-3xl" />
+            <RobotModel />
+            <p className="font-mono -mt-4 text-sm font-medium uppercase tracking-[0.28em] text-[#d8c7ff]">
+              Fullstack Developer
+            </p>
+          </div>
+        </motion.div>
 
         <div className="order-3 mx-auto w-full max-w-5xl overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#0f111a]/90 via-[#171226]/90 to-[#120e1f]/90 shadow-[0_28px_70px_-35px_rgba(53,195,255,0.55)] lg:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-6">
             <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-[#8f9bff]">
+              <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#8f9bff]">
                 Featured
               </p>
-              <h3 className="mt-1 text-lg font-semibold text-white sm:text-xl">
+              <h3 className="font-display mt-1 text-lg font-semibold text-white sm:text-xl">
                 Video Resume
               </h3>
             </div>
-            <span className="rounded-full border border-[#35c3ff]/40 bg-[#35c3ff]/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#8be4ff]">
+            <span className="font-mono rounded-full border border-[#35c3ff]/40 bg-[#35c3ff]/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#8be4ff]">
               Coming Soon
             </span>
           </div>
@@ -244,10 +278,10 @@ const About = () => {
           <div className="px-4 pb-4 pt-4 sm:px-6 sm:pb-6">
             <div className="mx-auto w-full max-w-3xl">
               <div className="aspect-video rounded-2xl border border-dashed border-[#35c3ff]/40 bg-[#35c3ff]/5 px-4 py-8 text-center sm:px-6 sm:py-12">
-                <p className="text-sm uppercase tracking-[0.22em] text-[#8be4ff]">
+                <p className="font-mono text-sm uppercase tracking-[0.22em] text-[#8be4ff]">
                   Video Resume
                 </p>
-                <h4 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">
+                <h4 className="font-display mt-3 text-2xl font-semibold text-white sm:text-3xl">
                   Coming Soon
                 </h4>
                 <p className="mx-auto mt-4 max-w-xl text-sm text-[#d8ecff] sm:text-base">
@@ -261,10 +295,10 @@ const About = () => {
 
         <div className="order-4 mx-auto w-full max-w-5xl lg:col-span-2">
           <div className="flex flex-col gap-4 text-center lg:text-left">
-            <p className="text-xs uppercase tracking-[0.35em] text-[#8f9bff]">
+            <p className="font-mono text-xs uppercase tracking-[0.35em] text-[#8f9bff]">
               Case Studies
             </p>
-            <h3 className="text-2xl font-semibold text-white sm:text-3xl">
+            <h3 className="font-display text-2xl font-semibold text-white sm:text-3xl">
               Three visual explorations
             </h3>
             <p className="mx-auto max-w-3xl text-sm leading-7 text-gray-400 lg:mx-0">
@@ -277,7 +311,7 @@ const About = () => {
             {caseStudies.map((caseStudy) => (
               <article
                 key={caseStudy.title}
-                className="group overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-lg transition duration-500 hover:-translate-y-1 hover:border-[#8245ec]/60 hover:shadow-[0_28px_60px_-32px_rgba(130,69,236,0.75)]"
+                className="aurora-card group overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-lg transition duration-500 hover:-translate-y-1 hover:border-[#8245ec]/60 hover:shadow-[0_28px_60px_-32px_rgba(130,69,236,0.75)]"
               >
                 <div className="overflow-hidden">
                   <img
@@ -290,10 +324,10 @@ const About = () => {
                 </div>
 
                 <div className="p-6">
-                  <p className="text-xs uppercase tracking-[0.3em] text-[#8f9bff]">
+                  <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#8f9bff]">
                     Case Study
                   </p>
-                  <h4 className="mt-3 text-2xl font-semibold text-white">
+                  <h4 className="font-display mt-3 text-2xl font-semibold text-white">
                     {caseStudy.title}
                   </h4>
                   <p className="mt-4 text-sm leading-7 text-gray-400">
@@ -304,7 +338,7 @@ const About = () => {
                     href={caseStudy.figmaLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.22em] text-white transition hover:border-[#8245ec]/60 hover:bg-[#8245ec]/15"
+                    className="font-mono mt-6 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.22em] text-white transition hover:border-[#8245ec]/60 hover:bg-[#8245ec]/15"
                   >
                     View Figma
                   </a>
@@ -314,8 +348,12 @@ const About = () => {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
+};
+
+About.propTypes = {
+  heroReady: PropTypes.bool,
 };
 
 export default About;

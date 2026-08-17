@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { certificates } from "../../constants";
 import SpotlightCard from "../SpotlightCard";
+import SectionHeading from "../SectionHeading";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -62,23 +62,11 @@ const Certificate = () => {
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl">
-        <motion.header
-          className="text-center"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.4 }}
-          variants={fadeUp}
-        >
-          <p className="text-xs uppercase tracking-[0.5em] text-gray-500">
-            Recognition
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-semibold uppercase tracking-[0.35em] text-gray-300">
-            Certificates
-          </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-gray-400">
-            Courses and credentials that validate my ongoing commitment to mastering new technologies and practices.
-          </p>
-        </motion.header>
+        <SectionHeading
+          kicker="Recognition"
+          title="Certificates"
+          description="Courses and credentials that validate my ongoing commitment to mastering new technologies and practices."
+        />
 
         <div className="mt-12 grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
           {certificates.map((certificate, index) => (
@@ -90,29 +78,31 @@ const Certificate = () => {
               viewport={{ once: true, amount: 0.2 }}
               variants={fadeUp}
               onClick={() => openViewer(certificate)}
-              className="flex h-full cursor-pointer flex-col rounded-3xl border border-white/10 bg-white/5 backdrop-blur-lg transition duration-500 hover:border-[#8245ec]/60 hover:shadow-[0_30px_70px_-35px_rgba(130,69,236,0.75)]"
+              className="aurora-card flex h-full cursor-pointer flex-col rounded-3xl border border-white/10 bg-white/5 backdrop-blur-lg transition duration-500 hover:-translate-y-1 hover:border-[#8245ec]/60 hover:shadow-[0_30px_70px_-35px_rgba(130,69,236,0.75)]"
             >
-              <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#8245ec] via-white/40 to-[#35c3ff] opacity-60 transition duration-500 group-hover:opacity-100" />
-              <div className="overflow-hidden">
-                <img
-                  src={certificate.thumbnail}
-                  alt={certificate.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-40 w-full object-cover transition duration-500 group-hover:scale-105"
-                />
+              <span className="absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-[#8245ec] via-white/40 to-[#35c3ff] opacity-60 transition duration-500 group-hover:opacity-100" />
+              <div className="relative bg-[#0b0a17] p-4">
+                <div className="aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-white shadow-inner">
+                  <img
+                    src={certificate.thumbnail}
+                    alt={certificate.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain p-2 transition duration-500 group-hover:scale-105"
+                  />
+                </div>
               </div>
               <div className="flex flex-1 flex-col gap-4 px-6 py-8">
                 <div>
-                  <h3 className="text-xl font-semibold text-white">
+                  <h3 className="font-display text-xl font-semibold text-white">
                     {certificate.title}
                   </h3>
-                  <p className="mt-2 text-sm text-gray-400">
+                  <p className="font-mono mt-2 text-xs text-gray-400">
                     {certificate.issuer} · {certificate.date}
                   </p>
                 </div>
 
-                <p className="text-xs uppercase tracking-[0.2em] text-[#bfa7ff]">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#bfa7ff]">
                   Click to preview
                 </p>
 
@@ -121,7 +111,7 @@ const Certificate = () => {
                   target="_blank"
                   rel="noreferrer"
                   onClick={(event) => event.stopPropagation()}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#bfa7ff] transition hover:text-white"
+                  className="font-mono inline-flex items-center gap-2 text-sm font-semibold text-[#bfa7ff] transition hover:text-white"
                 >
                   <span>View Certificate</span>
                   <span aria-hidden>→</span>

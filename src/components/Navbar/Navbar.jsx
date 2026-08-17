@@ -57,17 +57,19 @@ const Navbar = () => {
   return (
     <>
       {/* ================= Top bar with logo + social icons ================= */}
-      <div className="fixed top-0 left-0 right-0 z-50 px-[6vw] flex items-center justify-between py-5 text-white bg-[#050414]/50 backdrop-blur-md">
+      <div className="fixed top-0 left-0 right-0 z-50 px-[6vw] flex items-center justify-between py-5 text-white bg-[#050414]/50 backdrop-blur-md border-b border-white/5">
         {/* LOGO */}
         <motion.button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.94 }}
           transition={{ type: "spring", stiffness: 400, damping: 17 }}
-          className="text-sm font-semibold uppercase tracking-[0.25em]"
+          className="font-display text-sm font-semibold uppercase tracking-[0.25em]"
         >
-          <span className="text-[#8245ec]">&lt;</span> Rinchen
-          <span className="text-[#8245ec]">/</span>Dawa
+          <span className="text-[#8245ec]">&lt;</span>
+          <span className="text-gradient-aurora">Rinchen</span>
+          <span className="text-[#8245ec]">/</span>
+          <span className="text-gradient-aurora">Dawa</span>
           <span className="text-[#8245ec]">&gt;</span>
         </motion.button>
 
@@ -96,7 +98,7 @@ const Navbar = () => {
         <div className="md:hidden">
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase active:scale-95"
+            className="font-mono flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase active:scale-95"
           >
             {isOpen ? <><FiX /> Close</> : <><FiMenu /> Menu</>}
           </button>
@@ -105,7 +107,7 @@ const Navbar = () => {
 
       {/* ================= Desktop bottom-centered menu ================= */}
       <div className="hidden md:flex fixed left-1/2 bottom-8 transform -translate-x-1/2 z-50">
-        <ul className="flex gap-4 rounded-full bg-[#050414]/90 backdrop-blur-lg border border-white/20 px-4 py-2 text-xs uppercase tracking-[0.21em]">
+        <ul className="font-mono flex gap-4 rounded-full bg-[#050414]/90 backdrop-blur-lg border border-white/10 shadow-glow-violet px-4 py-2 text-xs uppercase tracking-[0.21em]">
           {menuItems.map((item) => (
             <li key={item.id}>
               <button
@@ -119,7 +121,7 @@ const Navbar = () => {
                 {activeSection === item.id && (
                   <motion.span
                     layoutId="active-pill"
-                    className="absolute inset-0 rounded-full bg-white/20"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8245ec] to-[#35c3ff] shadow-[0_0_18px_rgba(130,69,236,0.7)]"
                     transition={{ type: "spring", stiffness: 300, damping: 25 }}
                   />
                 )}
@@ -148,7 +150,7 @@ const Navbar = () => {
               className="h-full px-[10vw] pt-32 pb-12 flex flex-col justify-between"
               onClick={(e) => e.stopPropagation()}
             >
-              <nav className="flex flex-col gap-8 text-3xl font-semibold">
+              <nav className="font-display flex flex-col gap-8 text-3xl font-semibold">
                 {menuItems.map((item) => (
                   <button
                     key={item.id}

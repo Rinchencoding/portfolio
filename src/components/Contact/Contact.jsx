@@ -3,6 +3,7 @@ import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import SectionHeading from "../SectionHeading";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -65,10 +66,7 @@ const Contact = () => {
   };
 
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden px-5 py-20 font-sans sm:px-[10vw] sm:py-24 md:px-[7vw] lg:px-[20vw]"
-    >
+    <div className="relative overflow-hidden px-5 py-20 font-sans sm:px-[10vw] sm:py-24 md:px-[7vw] lg:px-[20vw]">
       <div className="pointer-events-none absolute inset-0">
         <span className="absolute -left-10 top-12 h-64 w-64 rounded-full bg-[#8245ec]/25 blur-3xl" />
         <span className="absolute bottom-0 right-0 h-72 w-72 translate-x-1/4 rounded-full bg-[#35c3ff]/20 blur-3xl" />
@@ -77,23 +75,11 @@ const Contact = () => {
       <ToastContainer position="top-center" />
 
       <div className="relative z-10 mx-auto max-w-6xl">
-        <motion.header
-          className="text-center"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.4 }}
-          variants={fadeUp}
-        >
-          <p className="text-xs uppercase tracking-[0.5em] text-gray-500">
-            Connect
-          </p>
-          <h2 className="text-3xl font-semibold uppercase tracking-[0.2em] text-gray-300 sm:text-4xl sm:tracking-[0.35em]">
-            Contact
-          </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-sm text-gray-400 sm:text-base">
-            Tell me about your next idea or opportunity. I aim to reply within a couple of days and look forward to collaborating.
-          </p>
-        </motion.header>
+        <SectionHeading
+          kicker="Connect"
+          title="Contact"
+          description="Tell me about your next idea or opportunity. I aim to reply within a couple of days and look forward to collaborating."
+        />
 
         <div className="mt-12 grid gap-6 sm:mt-16 sm:gap-10 lg:grid-cols-[1fr_minmax(0,1fr)]">
           <motion.aside
@@ -102,9 +88,9 @@ const Contact = () => {
             viewport={{ once: true, amount: 0.2 }}
             variants={fadeUp}
             custom={0}
-            className="flex flex-col justify-between gap-8 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-lg shadow-[0_28px_70px_-35px_rgba(130,69,236,0.65)] sm:gap-10 sm:rounded-3xl sm:p-8">
+            className="aurora-card flex flex-col justify-between gap-8 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-lg shadow-[0_28px_70px_-35px_rgba(130,69,236,0.65)] sm:gap-10 sm:rounded-3xl sm:p-8">
             <div>
-              <h3 className="text-xl font-semibold text-white sm:text-2xl">
+              <h3 className="font-display text-xl font-semibold text-white sm:text-2xl">
                 Let’s build something meaningful.
               </h3>
               <p className="mt-4 text-sm text-gray-300">
@@ -145,14 +131,16 @@ const Contact = () => {
             viewport={{ once: true, amount: 0.2 }}
             variants={fadeUp}
             custom={1}
-            className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-lg shadow-[0_25px_65px_-38px_rgba(53,195,255,0.7)] sm:rounded-3xl sm:p-8">
+            className="aurora-card rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-lg shadow-[0_25px_65px_-38px_rgba(53,195,255,0.7)] sm:rounded-3xl sm:p-8">
             <form
               ref={form}
               onSubmit={sendEmail}
               className="flex flex-col gap-5"
             >
               <label className="flex flex-col gap-2 text-sm font-medium text-gray-300">
-                Email
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-gray-400">
+                  Email
+                </span>
                 <input
                   type="email"
                   name="user_email"
@@ -163,7 +151,9 @@ const Contact = () => {
               </label>
 
               <label className="flex flex-col gap-2 text-sm font-medium text-gray-300">
-                Name
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-gray-400">
+                  Name
+                </span>
                 <input
                   type="text"
                   name="user_name"
@@ -174,7 +164,9 @@ const Contact = () => {
               </label>
 
               <label className="flex flex-col gap-2 text-sm font-medium text-gray-300">
-                Subject
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-gray-400">
+                  Subject
+                </span>
                 <input
                   type="text"
                   name="subject"
@@ -185,7 +177,9 @@ const Contact = () => {
               </label>
 
               <label className="flex flex-col gap-2 text-sm font-medium text-gray-300">
-                Message
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-gray-400">
+                  Message
+                </span>
                 <textarea
                   name="message"
                   placeholder="Share details about the idea, timeline, or scope."
@@ -200,7 +194,7 @@ const Contact = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#8245ec] to-[#5c56ff] px-6 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:brightness-110 sm:w-auto sm:tracking-[0.3em]"
+                className="btn-primary w-full tracking-[0.18em] sm:w-auto sm:tracking-[0.3em]"
               >
                 Send Message
                 <span aria-hidden>→</span>
@@ -209,7 +203,7 @@ const Contact = () => {
           </motion.div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 
