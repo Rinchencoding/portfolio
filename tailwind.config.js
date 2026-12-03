@@ -10,6 +10,9 @@ export default {
         sans: ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['"Space Grotesk"', '"Inter"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        serif: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
+        geist: ['"Geist"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        geistmono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
         aurora: {
